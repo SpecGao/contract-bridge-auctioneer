@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contract Bridge Auctioneer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="engine/biddingEngine.js?v=20261220-shape-splinter"></script>
+</head>
+<body id="app">
+  <div class="page-shell">
+    <header>
+      <h1>Contract Bridge Auctioneer</h1>
+    </header>
+
+    <section class="panel-grid">
+      <div class="panel">
+        <div class="system-selectors row">
+          <label>
+            Load system
+            <select id="systemSelect"></select>
+          </label>
+          <label>
+            Dealer
+            <select id="dealerSelect">
+              <option value="N" selected>N</option>
+              <option value="E">E</option>
+              <option value="S">S</option>
+              <option value="W">W</option>
+            </select>
+          </label>
+          <label>
+            System partnership
+            <select id="systemSideSelect">
+              <option value="" selected>Auto</option>
+              <option value="NS">North / South</option>
+              <option value="EW">East / West</option>
+            </select>
+          </label>
+          <label>
+            Min HCP
+            <input id="hcpMin" type="number" min="0" max="40" value="0" />
+          </label>
+          <label>
+            Max HCP
+            <input id="hcpMax" type="number" min="0" max="40" value="40" />
+          </label>
+          <label>
+            Min C
+            <input id="minC" type="number" min="0" max="13" value="0" class="small" />
+          </label>
+          <label>
+            Min D
+            <input id="minD" type="number" min="0" max="13" value="0" class="small" />
+          </label>
+          <label>
+            Min H
+            <input id="minH" type="number" min="0" max="13" value="0" class="small" />
+          </label>
+          <label>
+            Min S
+            <input id="minS" type="number" min="0" max="13" value="0" class="small" />
+          </label>
+        </div>
+        <p class="meta-note">
+          Text input accepts P, X, XX, 1C, 1NT, 2D, etc. Buttons are filtered by Bridge legality; illegal bids are disabled.
+          Choose a partnership when using expression-only systems; Auto learns it from the transition tree.
+          Hand ranges filter suggestions for the next system bidder; meanings for calls already in the auction remain visible.
+          Hyphens use compact partnership notation: <code>1S-2C</code> inserts the opponent pass, while <code>1S-^2C-2H</code> records an opponent 2C overcall. Spaces and commas remain literal seat-by-seat input.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Auction</h3>
+        <table class="auction-display">
+          <thead>
+            <tr>
+              <th>N</th>
+              <th>E</th>
+              <th>S</th>
+              <th>W</th>
+            </tr>
+          </thead>
+          <tbody id="auctionRows"></tbody>
+        </table>
+        <div class="auction-controls">
+          <button id="deleteLast">Delete Last Bid</button>
+          <button id="clearAuction">Clear Auction</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Add Call</h3>
+        <div class="row">
+          <label>
+            Free form (space/comma separated)
+            <input id="bidTextInput" placeholder="e.g. 1S-2C (compact) or 1S P 2C (literal)" />
+          </label>
+          <button id="addBidText">Add call</button>
+        </div>
+        <div id="bidInputWarning" class="meta-note warning" aria-live="polite"></div>
+
+        <div class="bid-grid" id="bidGrid"></div>
+        <p class="meta-note">
+          BBO-like control layout and spacing. Click a bid to add immediately.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Last call meaning</h3>
+        <textarea id="meaningBox" class="meaning-output" readonly></textarea>
+      </div>
+
+      <div class="panel">
+        <h3>Suggestions</h3>
+        <textarea id="suggestionNotes" class="suggest-output" readonly></textarea>
+        <div id="suggestionList" class="suggestion-list"></div>
+      </div>
+    </section>
+  </div>
+  <div id="auctionMeaningTooltip" class="auction-meaning-tooltip" role="tooltip" aria-live="polite"></div>
+  <script src="Customization/system-data.js?v=20261220-shape-splinter"></script>
+  <script src="auctioneer.js?v=20261220-shape-splinter"></script>
+</body>
+</html>

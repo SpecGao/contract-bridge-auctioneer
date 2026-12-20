@@ -1,0 +1,40 @@
+{
+  "systems": [
+    {
+      "id": "personal-fg-v1-0",
+      "name": "Personal FG 2/1 v1.0",
+      "file": "Customization/loadable/personal-fgv1-0.json",
+      "default": false
+    },
+    {
+      "id": "standard-natural-v1-0",
+      "name": "Standard Natural v1.0",
+      "file": "Customization/loadable/standard-natural-v1-0.json",
+      "default": true
+    },
+    {
+      "id": "two-over-one-v1-0",
+      "name": "2/1 Game Forcing v1.0",
+      "file": "Customization/loadable/standard-two-over-one-v1-0.json",
+      "default": false
+    },
+    {
+      "id": "symmetric_relay_precision",
+      "name": "Symmetric Relay Precision v1.0",
+      "file": "Customization/loadable/symmetric-relay-precision.json",
+      "default": false
+    },
+    {
+      "id": "standard_precision",
+      "name": "Standard Precision v1.0",
+      "file": "Customization/loadable/standard-precision.json",
+      "default": false
+    },
+    {
+      "id": "acol-v1-0",
+      "name": "ACOL v1.0",
+      "file": "Customization/loadable/standard-acol-v1-0.json",
+      "default": false
+    }
+  ]
+}

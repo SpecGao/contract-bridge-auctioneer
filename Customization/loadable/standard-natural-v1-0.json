@@ -1,0 +1,6195 @@
+{
+  "schemaVersion": "1.3",
+  "systemId": "standard-natural-v1-0",
+  "systemName": "Standard Natural v1.0",
+  "description": "Core SAYC-like natural baseline with compact control-point follow-ups. Useful as reference baseline for ACBL Basic chart.",
+  "notes": "Bids are intentionally stored as transition trees that can be expanded in SystemBuilder. v1.0: added common competitive doubles and 4SA state; Precision 1C uses the symmetric relay structure from the supplied PDF/LaTeX source.",
+  "sequenceRules": [
+    {
+      "id": "natural-explicit-fit-blackwood",
+      "expression": "*-#X-*-#X-*-4NT",
+      "requiresAgreement": [
+        "X"
+      ],
+      "meaning": "Blackwood / key-card ace ask after both partners explicitly bid the same suit.",
+      "priority": 120
+    },
+    {
+      "id": "standard-natural-d0p1-pass",
+      "expression": "4NT-^#X-P",
+      "where": [],
+      "requiresAgreement": [],
+      "matchSuffix": true,
+      "alert": true,
+      "meaning": "D0P1 after interference: pass shows one ace.",
+      "priority": 1100,
+      "facts": {
+        "slam": {
+          "aceAsk": {
+            "active": true,
+            "method": "blackwood",
+            "interference": "D0P1"
+          },
+          "response": {
+            "convention": "D0P1",
+            "action": "pass",
+            "step": 1,
+            "keycards": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-d0p1-double",
+      "expression": "4NT-^#X-X",
+      "where": [],
+      "requiresAgreement": [],
+      "matchSuffix": true,
+      "alert": true,
+      "meaning": "D0P1 after interference: double shows zero or four aces.",
+      "priority": 1100,
+      "facts": {
+        "slam": {
+          "aceAsk": {
+            "active": true,
+            "method": "blackwood",
+            "interference": "D0P1"
+          },
+          "response": {
+            "convention": "D0P1",
+            "action": "double",
+            "step": 2,
+            "keycards": [
+              0,
+              4
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-1d-x",
+      "expression": "1C-^1D-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 6,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 4,
+          "H": 4
+        }
+      },
+      "meaning": "Negative double: 6+ points, four-four in spades and hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double: 6+ points, four-four in spades and hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 6,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "D",
+          "promisedSuits": [
+            "S",
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 6,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-1d-1h",
+      "expression": "1C-^1D-1H",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 6,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 4
+        },
+        "maxSuit": {
+          "S": 3
+        }
+      },
+      "meaning": "Negative-double alternative: 6+ points, 4+ hearts, denies four spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative: 6+ points, 4+ hearts, denies four spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 6,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "D",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [
+            "S"
+          ],
+          "pointRange": {
+            "min": 6,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-1d-1s",
+      "expression": "1C-^1D-1S",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 6,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 4
+        },
+        "maxSuit": {
+          "H": 3
+        }
+      },
+      "meaning": "Negative-double alternative: 6+ points, 4+ spades, denies four hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative: 6+ points, 4+ spades, denies four hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 6,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "D",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [
+            "H"
+          ],
+          "pointRange": {
+            "min": 6,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-1h-x",
+      "expression": "1C-^1H-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 6,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 4
+        }
+      },
+      "meaning": "Negative double: 6+ points, 4+ spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double: 6+ points, 4+ spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 6,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "H",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 6,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-1h-1s",
+      "expression": "1C-^1H-1S",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 6,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 5
+        }
+      },
+      "meaning": "Negative-double alternative: 6+ points, 5+ spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative: 6+ points, 5+ spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 6,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "H",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 6,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-1h-x",
+      "expression": "1D-^1H-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 6,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 4
+        }
+      },
+      "meaning": "Negative double: 6+ points, 4+ spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double: 6+ points, 4+ spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 6,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "H",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 6,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-1h-1s",
+      "expression": "1D-^1H-1S",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 6,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 5
+        }
+      },
+      "meaning": "Negative-double alternative: 6+ points, 5+ spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative: 6+ points, 5+ spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 6,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "H",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 6,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-1s-x",
+      "expression": "1C-^1S-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 5,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 4
+        }
+      },
+      "meaning": "Negative double: 8+ with four hearts, or 5–7 with five or more hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double: 8+ with four hearts, or 5–7 with five or more hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 5,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "S",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 5,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-1s-2h",
+      "expression": "1C-^1S-2H",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 5
+        }
+      },
+      "meaning": "Negative-double alternative: 8+ points, 5+ hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative: 8+ points, 5+ hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "S",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-1s-x",
+      "expression": "1D-^1S-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 5,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 4
+        }
+      },
+      "meaning": "Negative double: 8+ with four hearts, or 5–7 with five or more hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double: 8+ with four hearts, or 5–7 with five or more hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 5,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "S",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 5,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-1s-2h",
+      "expression": "1D-^1S-2H",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 5
+        }
+      },
+      "meaning": "Negative-double alternative: 8+ points, 5+ hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative: 8+ points, 5+ hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "S",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-2d-x",
+      "expression": "1C-^2D-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40
+      },
+      "meaning": "Negative double: 8+ points, four hearts and/or four spades, with tolerance to clubs.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double: 8+ points, four hearts and/or four spades, with tolerance to clubs.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "D",
+          "promisedSuits": [
+            "H",
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-2c-x",
+      "expression": "1D-^2C-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40
+      },
+      "meaning": "Negative double: 8+ points, four hearts and/or four spades, with tolerance to diamonds.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double: 8+ points, four hearts and/or four spades, with tolerance to diamonds.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "C",
+          "promisedSuits": [
+            "H",
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-2h-x",
+      "expression": "1C-^2H-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 4
+        }
+      },
+      "meaning": "Negative double after 2H: 8+ points, 4+ spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double after 2H: 8+ points, 4+ spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "H",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-2h-2s",
+      "expression": "1C-^2H-2S",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 5
+        }
+      },
+      "meaning": "Negative-double alternative after 2H: 8+ points, 5+ spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative after 2H: 8+ points, 5+ spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "H",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-2s-x",
+      "expression": "1C-^2S-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 5,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 4
+        }
+      },
+      "meaning": "Negative double after 2S: 8+ with four hearts, or 5–7 with five or more hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double after 2S: 8+ with four hearts, or 5–7 with five or more hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 5,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "S",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 5,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1c-2s-3h",
+      "expression": "1C-^2S-3H",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 5
+        }
+      },
+      "meaning": "Negative-double alternative after 2S: 8+ points, 5+ hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative after 2S: 8+ points, 5+ hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "S",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-2h-x",
+      "expression": "1D-^2H-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 4
+        }
+      },
+      "meaning": "Negative double after 2H: 8+ points, 4+ spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double after 2H: 8+ points, 4+ spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "H",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-2h-2s",
+      "expression": "1D-^2H-2S",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40,
+        "minSuit": {
+          "S": 5
+        }
+      },
+      "meaning": "Negative-double alternative after 2H: 8+ points, 5+ spades.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative after 2H: 8+ points, 5+ spades.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "H",
+          "promisedSuits": [
+            "S"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-2s-x",
+      "expression": "1D-^2S-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 5,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 4
+        }
+      },
+      "meaning": "Negative double after 2S: 8+ with four hearts, or 5–7 with five or more hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative double after 2S: 8+ with four hearts, or 5–7 with five or more hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 5,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDouble": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": false,
+          "opponentSuit": "S",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 5,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-neg-1d-2s-3h",
+      "expression": "1D-^2S-3H",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 8,
+        "maxHcp": 40,
+        "minSuit": {
+          "H": 5
+        }
+      },
+      "meaning": "Negative-double alternative after 2S: 8+ points, 5+ hearts.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Negative-double alternative after 2S: 8+ points, 5+ hearts.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 8,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "negativeDoubleAlternative": true
+        },
+        "negativeDouble": {
+          "active": true,
+          "alternative": true,
+          "opponentSuit": "S",
+          "promisedSuits": [
+            "H"
+          ],
+          "deniesSuits": [],
+          "pointRange": {
+            "min": 8,
+            "max": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "standard-natural-v1-0-support-double-overcall",
+      "expression": "^1X-1M-^2X-X",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "filters": {
+        "minHcp": 6,
+        "maxHcp": 40,
+        "minSuit": {
+          "M": 3
+        },
+        "maxSuit": {
+          "M": 3
+        },
+        "requiresPartnerOfLastSystemBidder": true
+      },
+      "meaning": "Supportive double: exactly three-card support for partner's major overcall, minimum values.",
+      "priority": 1200,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "Supportive double: exactly three-card support for partner's major overcall, minimum values.",
+          "points": {
+            "method": "HCP+shape",
+            "min": 6,
+            "max": 40
+          },
+          "suitLengths": []
+        },
+        "convention": {
+          "supportiveDouble": true,
+          "supportingDouble": true
+        },
+        "supportiveDouble": {
+          "active": true,
+          "supportSuit": "{{M}}",
+          "supportLength": 3,
+          "partnerPromise": "4.5+"
+        }
+      },
+      "suppressWhenActive": [
+        "convention.suction"
+      ]
+    },
+    {
+      "id": "standard-natural-v1-0-fourth-suit-4sa",
+      "expression": "1D-1H-1S-2C",
+      "where": [],
+      "requiresAgreement": [],
+      "alert": true,
+      "meaning": "4SA (Fourth Suit Asking): asks for a club stopper before notrump.",
+      "priority": 1015,
+      "facts": {
+        "lastBid": {
+          "seat": "{{seat}}",
+          "code": "{{call.code}}",
+          "meaning": "4SA (Fourth Suit Asking): asks for a club stopper before notrump.",
+          "points": {
+            "method": "HCP+shape",
+            "min": null,
+            "max": null
+          },
+          "suitLengths": []
+        },
+        "forcing": {
+          "round": true
+        },
+        "inquiry": {
+          "type": "stopper",
+          "suit": "C"
+        },
+        "convention": {
+          "fourthSuitAsking": true
+        },
+        "fourthSuitAsking": {
+          "active": true,
+          "term": "4SA",
+          "name": "Fourth Suit Asking",
+          "asks": "stopper",
+          "suit": "C"
+        }
+      }
+    }
+  ],
+  "conventions": [
+    {
+      "id": "opening-bids",
+      "name": "Opening and responses",
+      "children": [
+        {
+          "id": "o1C",
+          "trigger": "1C",
+          "meaning": "Natural 1♣: 12–21 aHCP and 3+ clubs (better-minor treatment).",
+          "filters": {
+            "auctionRole": "opening",
+            "minHcp": 12,
+            "maxHcp": 21,
+            "minSuit": {
+              "C": 3
+            },
+            "maxSuit": {
+              "C": 13
+            },
+            "minHcpByOpeningSeat": {
+              "1": 12,
+              "2": 12,
+              "3": 9,
+              "4": 11
+            }
+          },
+          "children": [
+            {
+              "id": "o1C-1NT",
+              "trigger": "1NT",
+              "meaning": "6-9 points with balanced shape, often sign-off path.",
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 9,
+                "minSuit": {
+                  "C": 2
+                }
+              },
+              "children": [
+                {
+                  "id": "o1C-1NT-2H",
+                  "trigger": "2H",
+                  "meaning": "In some systems: correction with 5+ hearts and tolerance. Adapt as needed."
+                },
+                {
+                  "id": "o1C-1NT-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes 1NT with 12–14 points and no better rebid.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes 1NT with 12–14 points and no better rebid.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1NT-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1NT-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1NT-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1NT-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1C-2C",
+              "trigger": "2C",
+              "meaning": "Responder shows game interest, game-forcing tone in this baseline."
+            },
+            {
+              "id": "o1C-1D",
+              "trigger": "1D",
+              "meaning": "6-10+ cards and 5+ club hand shape support or minor improvement. Adjust as needed.",
+              "children": [
+                {
+                  "id": "o1C-1D-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes with 12–14 points.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes with 12–14 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1D-1NT",
+                  "trigger": "1NT",
+                  "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1D-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1D-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1D-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1D-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1D-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1C-1H",
+              "trigger": "1H",
+              "meaning": "Any hand with 4+ hearts, not strong enough to force 2/1.",
+              "facts": {
+                "convention": {
+                  "twoOverOne": true
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "2/1"
+                },
+                "partnership": {
+                  "points": {
+                    "opener": {
+                      "min": 12
+                    },
+                    "responder": {
+                      "min": 12
+                    },
+                    "combined": {
+                      "min": 24
+                    }
+                  }
+                }
+              },
+              "filters": {
+                "forbidOpponentBid": true
+              },
+              "children": [
+                {
+                  "id": "o1C-1H-support-double",
+                  "trigger": "X",
+                  "meaning": "Supportive double: exactly three-card support for partner's 1H, minimum values.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 40,
+                    "minSuit": {
+                      "H": 3
+                    },
+                    "maxSuit": {
+                      "H": 3
+                    },
+                    "requiresOpponentBidSinceLastSystemBid": true,
+                    "requiresPartnerOfLastSystemBidder": true
+                  },
+                  "children": [],
+                  "alert": true,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Supportive double: exactly three-card support for partner's 1H, minimum values.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": null
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 3,
+                          "max": 3
+                        }
+                      ]
+                    },
+                    "convention": {
+                      "supportiveDouble": true,
+                      "supportingDouble": true
+                    },
+                    "supportiveDouble": {
+                      "active": true,
+                      "supportSuit": "H",
+                      "supportLength": 3,
+                      "partnerPromise": "4+"
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1H-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes with 12–14 points.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes with 12–14 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1H-1NT",
+                  "trigger": "1NT",
+                  "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1H-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1H-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1H-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1H-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1H-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1C-1S",
+              "trigger": "1S",
+              "meaning": "Natural 1S response to 1C: 6+ points and 4+ spades; forcing for one round.",
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 40,
+                "minSuit": {
+                  "S": 4
+                },
+                "maxSuit": {
+                  "S": 13
+                },
+                "forbidOpponentBid": true
+              },
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Natural 1S response to 1C: 6+ points and 4+ spades; forcing for one round.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 6,
+                    "max": 40
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 4,
+                      "max": 13
+                    }
+                  ]
+                },
+                "forcing": {
+                  "round": true
+                }
+              },
+              "children": [
+                {
+                  "id": "o1C-1S-support-double",
+                  "trigger": "X",
+                  "meaning": "Supportive double: exactly three-card support for partner's 1S, minimum values.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 40,
+                    "minSuit": {
+                      "S": 3
+                    },
+                    "maxSuit": {
+                      "S": 3
+                    },
+                    "requiresOpponentBidSinceLastSystemBid": true,
+                    "requiresPartnerOfLastSystemBidder": true
+                  },
+                  "children": [],
+                  "alert": true,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Supportive double: exactly three-card support for partner's 1S, minimum values.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": null
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 3,
+                          "max": 3
+                        }
+                      ]
+                    },
+                    "convention": {
+                      "supportiveDouble": true,
+                      "supportingDouble": true
+                    },
+                    "supportiveDouble": {
+                      "active": true,
+                      "supportSuit": "S",
+                      "supportLength": 3,
+                      "partnerPromise": "4+"
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1S-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes with 12–14 points.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes with 12–14 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1S-1NT",
+                  "trigger": "1NT",
+                  "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1S-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1S-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1S-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1S-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1C-1S-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ],
+              "alert": false
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1C-3D",
+              "trigger": "3D",
+              "meaning": "3D splinter: 11–14 points, 5+ clubs, and zero or one diamonds.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "C": 5
+                },
+                "maxSuit": {
+                  "D": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "3D splinter: 11–14 points, 5+ clubs, and zero or one diamonds.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "C",
+                      "min": 5,
+                      "max": 13
+                    },
+                    {
+                      "suit": "D",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "C"
+                },
+                "shortness": {
+                  "suit": "D",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1C-3H",
+              "trigger": "3H",
+              "meaning": "3H splinter: 11–14 points, 5+ clubs, and zero or one hearts.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "C": 5
+                },
+                "maxSuit": {
+                  "H": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "3H splinter: 11–14 points, 5+ clubs, and zero or one hearts.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "C",
+                      "min": 5,
+                      "max": 13
+                    },
+                    {
+                      "suit": "H",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "C"
+                },
+                "shortness": {
+                  "suit": "H",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1C-3S",
+              "trigger": "3S",
+              "meaning": "3S splinter: 11–14 points, 5+ clubs, and zero or one spades.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "C": 5
+                },
+                "maxSuit": {
+                  "S": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "3S splinter: 11–14 points, 5+ clubs, and zero or one spades.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "C",
+                      "min": 5,
+                      "max": 13
+                    },
+                    {
+                      "suit": "S",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "C"
+                },
+                "shortness": {
+                  "suit": "S",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            }
+          ],
+          "facts": {
+            "openingMinimumBySeat": {
+              "1": 12,
+              "2": 12,
+              "3": 9,
+              "4": 11
+            }
+          }
+        },
+        {
+          "id": "o1D",
+          "trigger": "1D",
+          "meaning": "Natural 1♦: 12–21 aHCP and 3+ diamonds (better-minor treatment).",
+          "filters": {
+            "auctionRole": "opening",
+            "minHcp": 12,
+            "maxHcp": 21,
+            "minSuit": {
+              "D": 3
+            },
+            "maxSuit": {
+              "D": 13
+            },
+            "minHcpByOpeningSeat": {
+              "1": 12,
+              "2": 12,
+              "3": 9,
+              "4": 11
+            }
+          },
+          "children": [
+            {
+              "id": "o1D-1NT",
+              "trigger": "1NT",
+              "meaning": "10+ points, balanced, game values; often waiting/invitation style varies.",
+              "children": [
+                {
+                  "id": "o1D-1NT-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes 1NT with 12–14 points and no better rebid.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes 1NT with 12–14 points and no better rebid.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1NT-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1NT-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1NT-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1NT-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1NT-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1D-1H",
+              "trigger": "1H",
+              "meaning": "4+ hearts response.",
+              "filters": {
+                "forbidOpponentBid": true
+              },
+              "children": [
+                {
+                  "id": "o1D-1H-support-double",
+                  "trigger": "X",
+                  "meaning": "Supportive double: exactly three-card support for partner's 1H, minimum values.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 40,
+                    "minSuit": {
+                      "H": 3
+                    },
+                    "maxSuit": {
+                      "H": 3
+                    },
+                    "requiresOpponentBidSinceLastSystemBid": true,
+                    "requiresPartnerOfLastSystemBidder": true
+                  },
+                  "children": [],
+                  "alert": true,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Supportive double: exactly three-card support for partner's 1H, minimum values.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": null
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 3,
+                          "max": 3
+                        }
+                      ]
+                    },
+                    "convention": {
+                      "supportiveDouble": true,
+                      "supportingDouble": true
+                    },
+                    "supportiveDouble": {
+                      "active": true,
+                      "supportSuit": "H",
+                      "supportLength": 3,
+                      "partnerPromise": "4+"
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1H-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes with 12–14 points.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes with 12–14 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1H-1NT",
+                  "trigger": "1NT",
+                  "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1H-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1H-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1H-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1H-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1H-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1D-1S",
+              "trigger": "1S",
+              "meaning": "4+ spades response.",
+              "filters": {
+                "forbidOpponentBid": true
+              },
+              "children": [
+                {
+                  "id": "o1D-1S-support-double",
+                  "trigger": "X",
+                  "meaning": "Supportive double: exactly three-card support for partner's 1S, minimum values.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 40,
+                    "minSuit": {
+                      "S": 3
+                    },
+                    "maxSuit": {
+                      "S": 3
+                    },
+                    "requiresOpponentBidSinceLastSystemBid": true,
+                    "requiresPartnerOfLastSystemBidder": true
+                  },
+                  "children": [],
+                  "alert": true,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Supportive double: exactly three-card support for partner's 1S, minimum values.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": null
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 3,
+                          "max": 3
+                        }
+                      ]
+                    },
+                    "convention": {
+                      "supportiveDouble": true,
+                      "supportingDouble": true
+                    },
+                    "supportiveDouble": {
+                      "active": true,
+                      "supportSuit": "S",
+                      "supportLength": 3,
+                      "partnerPromise": "4+"
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1S-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes with 12–14 points.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes with 12–14 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1S-1NT",
+                  "trigger": "1NT",
+                  "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1S-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1S-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1S-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1S-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1D-1S-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1D-2D",
+              "trigger": "2D",
+              "meaning": "Weak support/raise sequence, not forcing unless convention-specific conditions."
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1D-4C",
+              "trigger": "4C",
+              "meaning": "4C splinter: 11–14 points, 5+ diamonds, and zero or one clubs.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "D": 5
+                },
+                "maxSuit": {
+                  "C": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "4C splinter: 11–14 points, 5+ diamonds, and zero or one clubs.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "D",
+                      "min": 5,
+                      "max": 13
+                    },
+                    {
+                      "suit": "C",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "D"
+                },
+                "shortness": {
+                  "suit": "C",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1D-3H",
+              "trigger": "3H",
+              "meaning": "3H splinter: 11–14 points, 5+ diamonds, and zero or one hearts.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "D": 5
+                },
+                "maxSuit": {
+                  "H": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "3H splinter: 11–14 points, 5+ diamonds, and zero or one hearts.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "D",
+                      "min": 5,
+                      "max": 13
+                    },
+                    {
+                      "suit": "H",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "D"
+                },
+                "shortness": {
+                  "suit": "H",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1D-3S",
+              "trigger": "3S",
+              "meaning": "3S splinter: 11–14 points, 5+ diamonds, and zero or one spades.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "D": 5
+                },
+                "maxSuit": {
+                  "S": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "3S splinter: 11–14 points, 5+ diamonds, and zero or one spades.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "D",
+                      "min": 5,
+                      "max": 13
+                    },
+                    {
+                      "suit": "S",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "D"
+                },
+                "shortness": {
+                  "suit": "S",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            }
+          ],
+          "facts": {
+            "openingMinimumBySeat": {
+              "1": 12,
+              "2": 12,
+              "3": 9,
+              "4": 11
+            }
+          }
+        },
+        {
+          "id": "o1H",
+          "trigger": "1H",
+          "meaning": "Natural 1♥: 12–21 aHCP and 5+ hearts.",
+          "filters": {
+            "auctionRole": "opening",
+            "minHcp": 12,
+            "maxHcp": 21,
+            "minSuit": {
+              "H": 5
+            },
+            "maxSuit": {
+              "H": 13
+            },
+            "minHcpByOpeningSeat": {
+              "1": 12,
+              "2": 12,
+              "3": 9,
+              "4": 11
+            }
+          },
+          "children": [
+            {
+              "id": "o1H-1NT",
+              "trigger": "1NT",
+              "meaning": "6-9 point response, no 4-card spade support.",
+              "filters": {
+                "requiresUnpassedHand": true
+              },
+              "children": [
+                {
+                  "id": "o1H-1NT-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes 1NT with 12–14 points and no better rebid.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes 1NT with 12–14 points and no better rebid.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1NT-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1NT-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1NT-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1NT-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1NT-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1H-1S",
+              "trigger": "1S",
+              "meaning": "4+ spades, game-forcing depends on partnership agreements.",
+              "children": [
+                {
+                  "id": "o1H-1S-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes with 12–14 points.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes with 12–14 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1S-1NT",
+                  "trigger": "1NT",
+                  "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 1NT with 12–14 points and a balanced hand.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1S-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1S-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1S-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1S-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-1S-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1H-2H",
+              "trigger": "2H",
+              "meaning": "Simple heart raise: 6–9 points with three-card support.",
+              "filters": {
+                "requiresUnpassedHand": true,
+                "minHcp": 6,
+                "maxHcp": 9
+              },
+              "children": [
+                {
+                  "id": "o1H-2H-2NT",
+                  "trigger": "2NT",
+                  "meaning": "General game try: 15–17 points.",
+                  "filters": {
+                    "minHcp": 15,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "General game try: 15–17 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 15,
+                        "max": 17
+                      },
+                      "suitLengths": []
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "H"
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-2H-3C",
+                  "trigger": "3C",
+                  "meaning": "Help-suit game try: 15–17 points with values in clubs.",
+                  "filters": {
+                    "minHcp": 15,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Help-suit game try: 15–17 points with values in clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 15,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "H"
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-2H-3D",
+                  "trigger": "3D",
+                  "meaning": "Help-suit game try: 15–17 points with values in diamonds.",
+                  "filters": {
+                    "minHcp": 15,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Help-suit game try: 15–17 points with values in diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 15,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "H"
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-2H-3S",
+                  "trigger": "3S",
+                  "meaning": "Help-suit game try: 15–17 points with values in spades.",
+                  "filters": {
+                    "minHcp": 15,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Help-suit game try: 15–17 points with values in spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 15,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "H"
+                    }
+                  }
+                },
+                {
+                  "id": "o1H-2H-4H",
+                  "trigger": "4H",
+                  "meaning": "Game sign-off: 18–21 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 21
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Game sign-off: 18–21 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 21
+                      },
+                      "suitLengths": []
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "H"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1H-2NT",
+              "trigger": "2NT",
+              "meaning": "Invite game in no-fit conditions."
+            },
+            {
+              "id": "o1H-3H",
+              "trigger": "3H",
+              "meaning": "Limit heart raise: 10–12 points with four or more trumps.",
+              "filters": {
+                "minHcp": 10,
+                "maxHcp": 12,
+                "minSuit": {
+                  "H": 4
+                }
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Limit heart raise: 10–12 points with four or more trumps.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 10,
+                    "max": 12
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 4,
+                      "max": 13
+                    }
+                  ]
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                }
+              }
+            },
+            {
+              "id": "o1H-4H",
+              "trigger": "4H",
+              "meaning": "Preemptive heart raise: 5–9 points with five or more trumps.",
+              "filters": {
+                "minHcp": 5,
+                "maxHcp": 9,
+                "minSuit": {
+                  "H": 5
+                }
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Preemptive heart raise: 5–9 points with five or more trumps.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 5,
+                    "max": 9
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 5,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "twoOverOne": false
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                }
+              }
+            },
+            {
+              "id": "o1H-drury-2C",
+              "trigger": "2C",
+              "meaning": "Drury 2C: three-card heart support, 9–11 points, invitational.",
+              "filters": {
+                "minHcp": 9,
+                "maxHcp": 11,
+                "minSuit": {
+                  "H": 3
+                },
+                "requiresPassedHand": true
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Drury 2C: three-card heart support, 9–11 points, invitational.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 9,
+                    "max": 11
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 3,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "drury": true,
+                  "passedHand": true
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                },
+                "forcing": {
+                  "game": false,
+                  "round": true,
+                  "source": "Drury"
+                }
+              }
+            },
+            {
+              "id": "o1H-drury-2D",
+              "trigger": "2D",
+              "meaning": "Drury 2D: four or more hearts, 9–11 points, invitational.",
+              "filters": {
+                "minHcp": 9,
+                "maxHcp": 11,
+                "minSuit": {
+                  "H": 4
+                },
+                "requiresPassedHand": true
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Drury 2D: four or more hearts, 9–11 points, invitational.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 9,
+                    "max": 11
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 4,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "drury": true,
+                  "passedHand": true
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                },
+                "forcing": {
+                  "game": false,
+                  "round": true,
+                  "source": "Drury"
+                }
+              }
+            },
+            {
+              "id": "o1H-drury-2H",
+              "trigger": "2H",
+              "meaning": "Drury 2H: three-card heart support, 5–8 points, weak sign-off.",
+              "filters": {
+                "minHcp": 5,
+                "maxHcp": 8,
+                "minSuit": {
+                  "H": 3
+                },
+                "requiresPassedHand": true
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Drury 2H: three-card heart support, 5–8 points, weak sign-off.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 5,
+                    "max": 8
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 3,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "drury": true,
+                  "passedHand": true
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                },
+                "forcing": {
+                  "game": false,
+                  "round": false,
+                  "source": "Drury"
+                }
+              }
+            },
+            {
+              "id": "o1H-drury-1NT",
+              "trigger": "1NT",
+              "meaning": "Drury 1NT: no heart fit, 10–11 points.",
+              "filters": {
+                "minHcp": 10,
+                "maxHcp": 11,
+                "minSuit": {
+                  "H": 0
+                },
+                "requiresPassedHand": true
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Drury 1NT: no heart fit, 10–11 points.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 10,
+                    "max": 11
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 0,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "drury": true,
+                  "passedHand": true
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                },
+                "forcing": {
+                  "game": false,
+                  "round": false,
+                  "source": "Drury"
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1H-4C",
+              "trigger": "4C",
+              "meaning": "4C splinter: 11–14 points, 4+ hearts, and zero or one clubs.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "H": 4
+                },
+                "maxSuit": {
+                  "C": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "4C splinter: 11–14 points, 4+ hearts, and zero or one clubs.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 4,
+                      "max": 13
+                    },
+                    {
+                      "suit": "C",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                },
+                "shortness": {
+                  "suit": "C",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1H-4D",
+              "trigger": "4D",
+              "meaning": "4D splinter: 11–14 points, 4+ hearts, and zero or one diamonds.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "H": 4
+                },
+                "maxSuit": {
+                  "D": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "4D splinter: 11–14 points, 4+ hearts, and zero or one diamonds.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 4,
+                      "max": 13
+                    },
+                    {
+                      "suit": "D",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                },
+                "shortness": {
+                  "suit": "D",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1H-3S",
+              "trigger": "3S",
+              "meaning": "3S splinter: 11–14 points, 4+ hearts, and zero or one spades.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "H": 4
+                },
+                "maxSuit": {
+                  "S": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "3S splinter: 11–14 points, 4+ hearts, and zero or one spades.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 4,
+                      "max": 13
+                    },
+                    {
+                      "suit": "S",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "H"
+                },
+                "shortness": {
+                  "suit": "S",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            }
+          ],
+          "facts": {
+            "openingMinimumBySeat": {
+              "1": 12,
+              "2": 12,
+              "3": 9,
+              "4": 11
+            }
+          }
+        },
+        {
+          "id": "o1S",
+          "trigger": "1S",
+          "meaning": "Natural 1♠: 12–21 aHCP and 5+ spades.",
+          "filters": {
+            "auctionRole": "opening",
+            "minHcp": 12,
+            "maxHcp": 21,
+            "minSuit": {
+              "S": 5
+            },
+            "maxSuit": {
+              "S": 13
+            },
+            "minHcpByOpeningSeat": {
+              "1": 12,
+              "2": 12,
+              "3": 9,
+              "4": 11
+            }
+          },
+          "children": [
+            {
+              "id": "o1S-1NT",
+              "trigger": "1NT",
+              "meaning": "6-9 point response, weak/no-support pattern.",
+              "filters": {
+                "requiresUnpassedHand": true
+              },
+              "children": [
+                {
+                  "id": "o1S-1NT-P",
+                  "trigger": "P",
+                  "meaning": "Opener passes 1NT with 12–14 points and no better rebid.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 14
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener passes 1NT with 12–14 points and no better rebid.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 14
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-1NT-2C",
+                  "trigger": "2C",
+                  "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2C with 12–17 points and 4+ clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-1NT-2D",
+                  "trigger": "2D",
+                  "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2D with 12–17 points and 4+ diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-1NT-2H",
+                  "trigger": "2H",
+                  "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2H with 12–17 points and 4+ hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-1NT-2S",
+                  "trigger": "2S",
+                  "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                  "filters": {
+                    "minHcp": 12,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2S with 12–17 points and 4+ spades.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 12,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "S",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-1NT-2NT",
+                  "trigger": "2NT",
+                  "meaning": "Opener rebids 2NT with 18–19 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 19
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Opener rebids 2NT with 18–19 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 19
+                      },
+                      "suitLengths": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1S-2S",
+              "trigger": "2S",
+              "meaning": "Simple spade raise: 6–9 points with three-card support.",
+              "filters": {
+                "requiresUnpassedHand": true,
+                "minHcp": 6,
+                "maxHcp": 9
+              },
+              "children": [
+                {
+                  "id": "o1S-2S-2NT",
+                  "trigger": "2NT",
+                  "meaning": "General game try: 15–17 points.",
+                  "filters": {
+                    "minHcp": 15,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "General game try: 15–17 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 15,
+                        "max": 17
+                      },
+                      "suitLengths": []
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "S"
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-2S-3C",
+                  "trigger": "3C",
+                  "meaning": "Help-suit game try: 15–17 points with values in clubs.",
+                  "filters": {
+                    "minHcp": 15,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Help-suit game try: 15–17 points with values in clubs.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 15,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "C",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "S"
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-2S-3D",
+                  "trigger": "3D",
+                  "meaning": "Help-suit game try: 15–17 points with values in diamonds.",
+                  "filters": {
+                    "minHcp": 15,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Help-suit game try: 15–17 points with values in diamonds.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 15,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "D",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "S"
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-2S-3H",
+                  "trigger": "3H",
+                  "meaning": "Help-suit game try: 15–17 points with values in hearts.",
+                  "filters": {
+                    "minHcp": 15,
+                    "maxHcp": 17
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Help-suit game try: 15–17 points with values in hearts.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 15,
+                        "max": 17
+                      },
+                      "suitLengths": [
+                        {
+                          "suit": "H",
+                          "min": 4,
+                          "max": 13
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "S"
+                    }
+                  }
+                },
+                {
+                  "id": "o1S-2S-4S",
+                  "trigger": "4S",
+                  "meaning": "Game sign-off: 18–21 points.",
+                  "filters": {
+                    "minHcp": 18,
+                    "maxHcp": 21
+                  },
+                  "children": [],
+                  "alert": false,
+                  "facts": {
+                    "lastBid": {
+                      "seat": "{{seat}}",
+                      "code": "{{call.code}}",
+                      "meaning": "Game sign-off: 18–21 points.",
+                      "points": {
+                        "method": "HCP+shape",
+                        "min": 18,
+                        "max": 21
+                      },
+                      "suitLengths": []
+                    },
+                    "fit": {
+                      "confirmed": true,
+                      "suit": "S"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "o1S-2NT",
+              "trigger": "2NT",
+              "meaning": "Game invitation."
+            },
+            {
+              "id": "o1S-2NTx",
+              "trigger": "3S",
+              "meaning": "Strong support/fit continuation."
+            },
+            {
+              "id": "o1S-3S",
+              "trigger": "3S",
+              "meaning": "Limit spade raise: 10–12 points with four or more trumps.",
+              "filters": {
+                "minHcp": 10,
+                "maxHcp": 12,
+                "minSuit": {
+                  "S": 4
+                }
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Limit spade raise: 10–12 points with four or more trumps.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 10,
+                    "max": 12
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 4,
+                      "max": 13
+                    }
+                  ]
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                }
+              }
+            },
+            {
+              "id": "o1S-4S",
+              "trigger": "4S",
+              "meaning": "Preemptive spade raise: 5–9 points with five or more trumps.",
+              "filters": {
+                "minHcp": 5,
+                "maxHcp": 9,
+                "minSuit": {
+                  "S": 5
+                }
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Preemptive spade raise: 5–9 points with five or more trumps.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 5,
+                    "max": 9
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 5,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "twoOverOne": false
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                }
+              }
+            },
+            {
+              "id": "o1S-drury-2C",
+              "trigger": "2C",
+              "meaning": "Drury 2C: three-card spade support, 9–11 points, invitational.",
+              "filters": {
+                "minHcp": 9,
+                "maxHcp": 11,
+                "minSuit": {
+                  "S": 3
+                },
+                "requiresPassedHand": true
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Drury 2C: three-card spade support, 9–11 points, invitational.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 9,
+                    "max": 11
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 3,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "drury": true,
+                  "passedHand": true
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                },
+                "forcing": {
+                  "game": false,
+                  "round": true,
+                  "source": "Drury"
+                }
+              }
+            },
+            {
+              "id": "o1S-drury-2D",
+              "trigger": "2D",
+              "meaning": "Drury 2D: four or more spades, 9–11 points, invitational.",
+              "filters": {
+                "minHcp": 9,
+                "maxHcp": 11,
+                "minSuit": {
+                  "S": 4
+                },
+                "requiresPassedHand": true
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Drury 2D: four or more spades, 9–11 points, invitational.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 9,
+                    "max": 11
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 4,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "drury": true,
+                  "passedHand": true
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                },
+                "forcing": {
+                  "game": false,
+                  "round": true,
+                  "source": "Drury"
+                }
+              }
+            },
+            {
+              "id": "o1S-drury-2S",
+              "trigger": "2S",
+              "meaning": "Drury 2S: three-card spade support, 5–8 points, weak sign-off.",
+              "filters": {
+                "minHcp": 5,
+                "maxHcp": 8,
+                "minSuit": {
+                  "S": 3
+                },
+                "requiresPassedHand": true
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Drury 2S: three-card spade support, 5–8 points, weak sign-off.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 5,
+                    "max": 8
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 3,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "drury": true,
+                  "passedHand": true
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                },
+                "forcing": {
+                  "game": false,
+                  "round": false,
+                  "source": "Drury"
+                }
+              }
+            },
+            {
+              "id": "o1S-drury-1NT",
+              "trigger": "1NT",
+              "meaning": "Drury 1NT: no spade fit, 10–11 points.",
+              "filters": {
+                "minHcp": 10,
+                "maxHcp": 11,
+                "minSuit": {
+                  "S": 0
+                },
+                "requiresPassedHand": true
+              },
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Drury 1NT: no spade fit, 10–11 points.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 10,
+                    "max": 11
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 0,
+                      "max": 13
+                    }
+                  ]
+                },
+                "convention": {
+                  "drury": true,
+                  "passedHand": true
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                },
+                "forcing": {
+                  "game": false,
+                  "round": false,
+                  "source": "Drury"
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1S-4C",
+              "trigger": "4C",
+              "meaning": "4C splinter: 11–14 points, 4+ spades, and zero or one clubs.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "S": 4
+                },
+                "maxSuit": {
+                  "C": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "4C splinter: 11–14 points, 4+ spades, and zero or one clubs.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 4,
+                      "max": 13
+                    },
+                    {
+                      "suit": "C",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                },
+                "shortness": {
+                  "suit": "C",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1S-4D",
+              "trigger": "4D",
+              "meaning": "4D splinter: 11–14 points, 4+ spades, and zero or one diamonds.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "S": 4
+                },
+                "maxSuit": {
+                  "D": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "4D splinter: 11–14 points, 4+ spades, and zero or one diamonds.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 4,
+                      "max": 13
+                    },
+                    {
+                      "suit": "D",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                },
+                "shortness": {
+                  "suit": "D",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            },
+            {
+              "id": "standard-natural-v1-0-splinter-o1S-4H",
+              "trigger": "4H",
+              "meaning": "4H splinter: 11–14 points, 4+ spades, and zero or one hearts.",
+              "filters": {
+                "minHcp": 11,
+                "maxHcp": 14,
+                "minSuit": {
+                  "S": 4
+                },
+                "maxSuit": {
+                  "H": 1
+                }
+              },
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "4H splinter: 11–14 points, 4+ spades, and zero or one hearts.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 11,
+                    "max": 14
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 4,
+                      "max": 13
+                    },
+                    {
+                      "suit": "H",
+                      "min": 0,
+                      "max": 1
+                    }
+                  ]
+                },
+                "convention": {
+                  "splinter": true,
+                  "delayedSplinter": false
+                },
+                "forcing": {
+                  "game": true,
+                  "source": "splinter"
+                },
+                "fit": {
+                  "confirmed": true,
+                  "suit": "S"
+                },
+                "shortness": {
+                  "suit": "H",
+                  "min": 0,
+                  "max": 1
+                },
+                "slam": {
+                  "interest": true
+                }
+              }
+            }
+          ],
+          "facts": {
+            "openingMinimumBySeat": {
+              "1": 12,
+              "2": 12,
+              "3": 9,
+              "4": 11
+            }
+          }
+        },
+        {
+          "id": "o1NT",
+          "trigger": "1NT",
+          "meaning": "Natural 1NT: 15–17 aHCP, balanced (4333, 4432, or 5332), with no six-card suit.",
+          "filters": {
+            "auctionRole": "opening",
+            "minHcp": 15,
+            "maxHcp": 17,
+            "maxSuit": {
+              "C": 5,
+              "D": 5,
+              "H": 5,
+              "S": 5
+            }
+          },
+          "children": [
+            {
+              "id": "nt2C",
+              "trigger": "2C",
+              "meaning": "Stayman / major suit investigation.",
+              "children": [
+                {
+                  "id": "nt2C-2D",
+                  "trigger": "2D",
+                  "meaning": "No 4-card major visible; return NT if confirmed."
+                },
+                {
+                  "id": "nt2C-2H",
+                  "trigger": "2H",
+                  "meaning": "4+ hearts, no spade guarantee."
+                },
+                {
+                  "id": "nt2C-2S",
+                  "trigger": "2S",
+                  "meaning": "4+ spades, no heart guarantee."
+                }
+              ],
+              "facts": {
+                "convention": {
+                  "stayman": true
+                }
+              }
+            },
+            {
+              "id": "nt2D",
+              "trigger": "2D",
+              "meaning": "Transfer to hearts (if enabled in your structure)."
+            },
+            {
+              "id": "nt2H",
+              "trigger": "2H",
+              "meaning": "Transfer to spades (if enabled in your structure)."
+            },
+            {
+              "id": "nt3D",
+              "trigger": "3D",
+              "meaning": "Game support or minor-first hand."
+            },
+            {
+              "id": "o1NT-2s",
+              "trigger": "2S",
+              "meaning": "Minor Stayman: asks opener to show a four-card minor.",
+              "filters": {},
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Minor Stayman: asks opener to show a four-card minor.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": null,
+                    "max": null
+                  },
+                  "suitLengths": []
+                },
+                "convention": {
+                  "minorStayman": true
+                }
+              }
+            },
+            {
+              "id": "o1NT-2nt",
+              "trigger": "2NT",
+              "meaning": "Natural invitation to 3NT.",
+              "filters": {},
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Natural invitation to 3NT.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": null,
+                    "max": null
+                  },
+                  "suitLengths": []
+                }
+              }
+            },
+            {
+              "id": "o1NT-3c",
+              "trigger": "3C",
+              "meaning": "5+ clubs with slam interest.",
+              "filters": {},
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "5+ clubs with slam interest.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": null,
+                    "max": null
+                  },
+                  "suitLengths": []
+                }
+              }
+            },
+            {
+              "id": "o1NT-3nt",
+              "trigger": "3NT",
+              "meaning": "To play.",
+              "filters": {},
+              "children": [],
+              "alert": false,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "To play.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": null,
+                    "max": null
+                  },
+                  "suitLengths": []
+                }
+              }
+            },
+            {
+              "id": "o1NT-4c",
+              "trigger": "4C",
+              "meaning": "Gerber ace ask.",
+              "filters": {},
+              "children": [],
+              "alert": true,
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Gerber ace ask.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": null,
+                    "max": null
+                  },
+                  "suitLengths": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "std-2C",
+          "trigger": "2C",
+          "meaning": "Artificial strong 2♣: 22+ aHCP, any shape (or equivalent playing-trick strength).",
+          "filters": {
+            "auctionRole": "opening",
+            "minHcp": 22,
+            "maxHcp": 40
+          },
+          "children": []
+        },
+        {
+          "id": "std-2NT",
+          "trigger": "2NT",
+          "meaning": "Natural 2NT: balanced 20–21 aHCP (4333, 4432, or 5332).",
+          "filters": {
+            "auctionRole": "opening",
+            "minHcp": 20,
+            "maxHcp": 21
+          },
+          "children": []
+        },
+        {
+          "id": "std-weak-club-opening",
+          "nodeType": "group",
+          "label": "Weak club opening",
+          "meaning": "Parallel preemptive opening options in club: 3C, 4C. Each is an alternative opening, not a continuation.",
+          "displayRole": "opener",
+          "weakOpeningGroup": {
+            "pointRange": {
+              "min": 6,
+              "max": 10
+            },
+            "suit": "C",
+            "layout": "parallel alternatives",
+            "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)"
+          },
+          "children": [
+            {
+              "id": "std-3C",
+              "trigger": "3C",
+              "meaning": "Preemptive 3C opening: 6–10 aHCP and a 7-card club suit.",
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "C",
+                "longestSuitLength": {
+                  "min": 7,
+                  "max": 7
+                },
+                "bidLevel": 3,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-club-opening"
+              },
+              "filters": {
+                "auctionRole": "opening",
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "C": 7
+                },
+                "maxSuit": {
+                  "C": 7
+                }
+              },
+              "children": [],
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Preemptive 3C opening: 6–10 aHCP and a 7-card club suit.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 6,
+                    "max": 10
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "C",
+                      "min": 7,
+                      "max": 7
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "std-4C",
+              "trigger": "4C",
+              "meaning": "Preemptive 4C opening: 6–10 aHCP and a 8+-card club suit.",
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "C",
+                "longestSuitLength": {
+                  "min": 8,
+                  "max": 13
+                },
+                "bidLevel": 4,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-club-opening"
+              },
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "C": 8
+                },
+                "maxSuit": {
+                  "C": 13
+                },
+                "auctionRole": "opening"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "std-weak-diamond-opening",
+          "nodeType": "group",
+          "label": "Weak diamond opening",
+          "meaning": "Parallel preemptive opening options in diamond: 2D, 3D, 4D. Each is an alternative opening, not a continuation.",
+          "displayRole": "opener",
+          "weakOpeningGroup": {
+            "pointRange": {
+              "min": 6,
+              "max": 10
+            },
+            "suit": "D",
+            "layout": "parallel alternatives",
+            "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)"
+          },
+          "children": [
+            {
+              "id": "std-2D",
+              "trigger": "2D",
+              "meaning": "Weak two in D: 6–10 aHCP and a sound six-card suit.",
+              "filters": {
+                "auctionRole": "opening",
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "D": 6
+                },
+                "maxSuit": {
+                  "D": 6
+                }
+              },
+              "children": [],
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "D",
+                "longestSuitLength": {
+                  "min": 6,
+                  "max": 6
+                },
+                "bidLevel": 2,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-diamond-opening"
+              },
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Weak two in D: 6–10 aHCP and a sound six-card suit.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 6,
+                    "max": 10
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "D",
+                      "min": 6,
+                      "max": 6
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "std-3D",
+              "trigger": "3D",
+              "meaning": "Preemptive 3D opening: 6–10 aHCP and a 7-card diamond suit.",
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "D",
+                "longestSuitLength": {
+                  "min": 7,
+                  "max": 7
+                },
+                "bidLevel": 3,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-diamond-opening"
+              },
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "D": 7
+                },
+                "maxSuit": {
+                  "D": 7
+                },
+                "auctionRole": "opening"
+              },
+              "children": [],
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Preemptive 3D opening: 6–10 aHCP and a 7-card diamond suit.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 6,
+                    "max": 10
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "D",
+                      "min": 7,
+                      "max": 7
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "std-4D",
+              "trigger": "4D",
+              "meaning": "Preemptive 4D opening: 6–10 aHCP and a 8+-card diamond suit.",
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "D",
+                "longestSuitLength": {
+                  "min": 8,
+                  "max": 13
+                },
+                "bidLevel": 4,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-diamond-opening"
+              },
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "D": 8
+                },
+                "maxSuit": {
+                  "D": 13
+                },
+                "auctionRole": "opening"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "std-weak-heart-opening",
+          "nodeType": "group",
+          "label": "Weak heart opening",
+          "meaning": "Parallel preemptive opening options in heart: 2H, 3H, 4H. Each is an alternative opening, not a continuation.",
+          "displayRole": "opener",
+          "weakOpeningGroup": {
+            "pointRange": {
+              "min": 6,
+              "max": 10
+            },
+            "suit": "H",
+            "layout": "parallel alternatives",
+            "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)"
+          },
+          "children": [
+            {
+              "id": "std-2H",
+              "trigger": "2H",
+              "meaning": "Weak two in H: 6–10 aHCP and a sound six-card suit.",
+              "filters": {
+                "auctionRole": "opening",
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "H": 6
+                },
+                "maxSuit": {
+                  "H": 6
+                }
+              },
+              "children": [],
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "H",
+                "longestSuitLength": {
+                  "min": 6,
+                  "max": 6
+                },
+                "bidLevel": 2,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-heart-opening"
+              },
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Weak two in H: 6–10 aHCP and a sound six-card suit.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 6,
+                    "max": 10
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 6,
+                      "max": 6
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "std-3H",
+              "trigger": "3H",
+              "meaning": "Preemptive 3H opening: 6–10 aHCP and a 7-card heart suit.",
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "H",
+                "longestSuitLength": {
+                  "min": 7,
+                  "max": 7
+                },
+                "bidLevel": 3,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-heart-opening"
+              },
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "H": 7
+                },
+                "maxSuit": {
+                  "H": 7
+                },
+                "auctionRole": "opening"
+              },
+              "children": [],
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Preemptive 3H opening: 6–10 aHCP and a 7-card heart suit.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 6,
+                    "max": 10
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "H",
+                      "min": 7,
+                      "max": 7
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "std-4H",
+              "trigger": "4H",
+              "meaning": "Preemptive 4H opening: 6–10 aHCP and a 8+-card heart suit.",
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "H",
+                "longestSuitLength": {
+                  "min": 8,
+                  "max": 13
+                },
+                "bidLevel": 4,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-heart-opening"
+              },
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "H": 8
+                },
+                "maxSuit": {
+                  "H": 13
+                },
+                "auctionRole": "opening"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "std-weak-spade-opening",
+          "nodeType": "group",
+          "label": "Weak spade opening",
+          "meaning": "Parallel preemptive opening options in spade: 2S, 3S, 4S. Each is an alternative opening, not a continuation.",
+          "displayRole": "opener",
+          "weakOpeningGroup": {
+            "pointRange": {
+              "min": 6,
+              "max": 10
+            },
+            "suit": "S",
+            "layout": "parallel alternatives",
+            "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)"
+          },
+          "children": [
+            {
+              "id": "std-2S",
+              "trigger": "2S",
+              "meaning": "Weak two in S: 6–10 aHCP and a sound six-card suit.",
+              "filters": {
+                "auctionRole": "opening",
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "S": 6
+                },
+                "maxSuit": {
+                  "S": 6
+                }
+              },
+              "children": [],
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "S",
+                "longestSuitLength": {
+                  "min": 6,
+                  "max": 6
+                },
+                "bidLevel": 2,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-spade-opening"
+              },
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Weak two in S: 6–10 aHCP and a sound six-card suit.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 6,
+                    "max": 10
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 6,
+                      "max": 6
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "std-3S",
+              "trigger": "3S",
+              "meaning": "Preemptive 3S opening: 6–10 aHCP and a 7-card spade suit.",
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "S",
+                "longestSuitLength": {
+                  "min": 7,
+                  "max": 7
+                },
+                "bidLevel": 3,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-spade-opening"
+              },
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "S": 7
+                },
+                "maxSuit": {
+                  "S": 7
+                },
+                "auctionRole": "opening"
+              },
+              "children": [],
+              "facts": {
+                "lastBid": {
+                  "seat": "{{seat}}",
+                  "code": "{{call.code}}",
+                  "meaning": "Preemptive 3S opening: 6–10 aHCP and a 7-card spade suit.",
+                  "points": {
+                    "method": "HCP+shape",
+                    "min": 6,
+                    "max": 10
+                  },
+                  "suitLengths": [
+                    {
+                      "suit": "S",
+                      "min": 7,
+                      "max": 7
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "std-4S",
+              "trigger": "4S",
+              "meaning": "Preemptive 4S opening: 6–10 aHCP and a 8+-card spade suit.",
+              "displayRole": "opener",
+              "weakOpening": {
+                "catalogueAlternative": true,
+                "pointRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "longestSuit": "S",
+                "longestSuitLength": {
+                  "min": 8,
+                  "max": 13
+                },
+                "bidLevel": 4,
+                "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+                "parentLayout": "parallel suit opening options",
+                "parentGroupId": "std-weak-spade-opening"
+              },
+              "filters": {
+                "minHcp": 6,
+                "maxHcp": 10,
+                "minSuit": {
+                  "S": 8
+                },
+                "maxSuit": {
+                  "S": 13
+                },
+                "auctionRole": "opening"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overcalls",
+      "name": "Overcalls and competitive bids",
+      "children": [
+        {
+          "id": "over-X",
+          "trigger": "X",
+          "meaning": "Double for penalty or takeout depending context. Resolve by system.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        },
+        {
+          "id": "over-XX",
+          "trigger": "XX",
+          "meaning": "Redouble: typically indicates value against a double.",
+          "filters": {
+            "auctionRole": "contextual"
+          }
+        },
+        {
+          "id": "ov1C",
+          "trigger": "1C",
+          "meaning": "Natural overcall in clubs in competition.",
+          "filters": {
+            "auctionRole": "contextual"
+          }
+        },
+        {
+          "id": "ov1D",
+          "trigger": "1D",
+          "meaning": "Natural overcall in diamonds in competition.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        },
+        {
+          "id": "ov1H",
+          "trigger": "1H",
+          "meaning": "Natural overcall in hearts in competition.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        },
+        {
+          "id": "ov1S",
+          "trigger": "1S",
+          "meaning": "Natural overcall in spades in competition.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        },
+        {
+          "id": "ov1NT",
+          "trigger": "1NT",
+          "meaning": "Natural overcall no-trump.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        },
+        {
+          "id": "ov2C",
+          "trigger": "2C",
+          "meaning": "Strong natural overcall in clubs or artificial if defined.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        },
+        {
+          "id": "ov2D",
+          "trigger": "2D",
+          "meaning": "Strong natural overcall in diamonds.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        },
+        {
+          "id": "ov2H",
+          "trigger": "2H",
+          "meaning": "Strong natural overcall in hearts.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        },
+        {
+          "id": "ov2S",
+          "trigger": "2S",
+          "meaning": "Strong natural overcall in spades.",
+          "filters": {
+            "auctionRole": "overcall",
+            "opponentOpening": "1C"
+          }
+        }
+      ]
+    }
+  ],
+  "openingProfile": {
+    "1NT": {
+      "pointRange": {
+        "min": 15,
+        "max": 17
+      },
+      "suitLengthRange": {
+        "C": {
+          "min": 2,
+          "max": 5
+        },
+        "D": {
+          "min": 2,
+          "max": 5
+        },
+        "H": {
+          "min": 2,
+          "max": 5
+        },
+        "S": {
+          "min": 2,
+          "max": 5
+        }
+      },
+      "shape": "balanced (4333, 4432, or 5332; no six-card suit)"
+    },
+    "1Major": {
+      "pointRange": {
+        "min": 12,
+        "max": 21
+      },
+      "suitLengthRange": {
+        "H": {
+          "min": 5,
+          "max": 13
+        },
+        "S": {
+          "min": 5,
+          "max": 13
+        }
+      }
+    },
+    "1Minor": {
+      "clubs": {
+        "pointRange": {
+          "min": 12,
+          "max": 21
+        },
+        "suitLengthRange": {
+          "min": 3,
+          "max": 13
+        }
+      },
+      "diamonds": {
+        "pointRange": {
+          "min": 12,
+          "max": 21
+        },
+        "suitLengthRange": {
+          "min": 3,
+          "max": 13
+        }
+      }
+    },
+    "2NT": {
+      "pointRange": {
+        "min": 20,
+        "max": 21
+      },
+      "suitLengthRange": {
+        "C": {
+          "min": 2,
+          "max": 5
+        },
+        "D": {
+          "min": 2,
+          "max": 5
+        },
+        "H": {
+          "min": 2,
+          "max": 5
+        },
+        "S": {
+          "min": 2,
+          "max": 5
+        }
+      },
+      "shape": "balanced (4333, 4432, or 5332)",
+      "enabled": true
+    },
+    "strongOpening": {
+      "bid": "2C",
+      "pointRange": {
+        "min": 22,
+        "max": 40
+      }
+    },
+    "weakTwos": {
+      "enabled": true,
+      "suits": [
+        "D",
+        "H",
+        "S"
+      ],
+      "pointRange": {
+        "min": 6,
+        "max": 10
+      },
+      "suitLengthRange": {
+        "min": 6,
+        "max": 13
+      }
+    },
+    "weakOpenings": {
+      "pointRange": {
+        "min": 6,
+        "max": 10
+      },
+      "levelRule": "bid level = longest suit length - 4 (catalogued through level 4)",
+      "ladders": [
+        {
+          "suit": "C",
+          "levels": [
+            3,
+            4
+          ],
+          "minimumLength": 7
+        },
+        {
+          "suit": "D",
+          "levels": [
+            2,
+            3,
+            4
+          ],
+          "minimumLength": 6
+        },
+        {
+          "suit": "H",
+          "levels": [
+            2,
+            3,
+            4
+          ],
+          "minimumLength": 6
+        },
+        {
+          "suit": "S",
+          "levels": [
+            2,
+            3,
+            4
+          ],
+          "minimumLength": 6
+        }
+      ]
+    }
+  },
+  "openingReference": {
+    "source": "Standard teaching reference; partnership agreements may vary.",
+    "summary": "Standard American-style natural base: five-card majors, 15–17 notrump, strong 2♣, and three weak twos.",
+    "openings": [
+      {
+        "bid": "1♣",
+        "pointRange": {
+          "min": 12,
+          "max": 21
+        },
+        "lengthLabel": "natural; 3+ clubs"
+      },
+      {
+        "bid": "1♦",
+        "pointRange": {
+          "min": 12,
+          "max": 21
+        },
+        "lengthLabel": "natural; 3+ diamonds"
+      },
+      {
+        "bid": "1♥",
+        "pointRange": {
+          "min": 12,
+          "max": 21
+        },
+        "lengthLabel": "natural; 5+ hearts"
+      },
+      {
+        "bid": "1♠",
+        "pointRange": {
+          "min": 12,
+          "max": 21
+        },
+        "lengthLabel": "natural; 5+ spades"
+      },
+      {
+        "bid": "1NT",
+        "pointRange": {
+          "min": 15,
+          "max": 17
+        },
+        "lengthLabel": "balanced: 4333, 4432, or 5332"
+      },
+      {
+        "bid": "2♣",
+        "pointRange": {
+          "min": 22,
+          "max": 40
+        },
+        "lengthLabel": "artificial strong; any shape"
+      },
+      {
+        "bid": "2♦/2♥/2♠",
+        "pointRange": {
+          "min": 6,
+          "max": 10
+        },
+        "lengthLabel": "weak two; exactly six cards (with 3/4-level preempt ladders also catalogued)"
+      },
+      {
+        "bid": "2NT",
+        "pointRange": {
+          "min": 20,
+          "max": 21
+        },
+        "lengthLabel": "balanced: 4333, 4432, or 5332"
+      }
+    ],
+    "conventions": [
+      {
+        "label": "Stayman",
+        "description": "2♣ after 1NT asks for a four-card major."
+      },
+      {
+        "label": "Jacoby transfers",
+        "description": "2♦ transfers to hearts; 2♥ transfers to spades after 1NT."
+      },
+      {
+        "label": "Blackwood",
+        "description": "4NT is an ace ask only after a suit has been agreed."
+      }
+    ]
+  },
+  "factSchema": {
+    "id": "bridge-bidding-facts",
+    "version": "1.0",
+    "patchSemantics": "deep-merge",
+    "deleteSentinel": {
+      "$delete": true
+    },
+    "templates": [
+      "{{M}}",
+      "{{X}}",
+      "{{Y}}",
+      "{{Z}}",
+      "{{W}}",
+      "{{call.code}}",
+      "{{call.suit}}"
+    ]
+  },
+  "initialFacts": {
+    "factLayer": {
+      "schema": "bridge-bidding-facts",
+      "version": "1.0",
+      "merge": "deep-patch"
+    },
+    "agreement": {
+      "aceAsk": {
+        "method": "blackwood",
+        "interference": "D0P1",
+        "d0p1": {
+          "double": {
+            "step": 1,
+            "aces": [
+              0,
+              4
+            ]
+          },
+          "pass": {
+            "step": 2,
+            "aces": [
+              1
+            ]
+          },
+          "nextAvailable": [
+            {
+              "step": 3,
+              "aces": [
+                2
+              ]
+            },
+            {
+              "step": 4,
+              "aces": [
+                3
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "forcing": {
+      "game": false,
+      "round": false
+    },
+    "fit": {
+      "confirmed": false
+    }
+  },
+  "version": "1.0",
+  "sourceReference": "Enriched from the repository's baseline system; common Negative/Supportive Double and 4SA layers added. Precision 1C follows the supplied symmetric relay source."
+}
